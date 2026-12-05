@@ -1,0 +1,312 @@
+global build
+
+extern show
+extern printf
+extern scanf
+extern isdigit
+
+section .rodata
+
+    divider db '----------------------------------------------------------------------------------------------', 10, 0
+    empty_field db '-', 0
+    new_line db "", 10, 0
+
+    head_message db "You have to place one Shinano ship, two Yamato ships and three Belfast ships!", 10
+                 db "The tile you choose will be the ship's head! The indexes start at 0 (0 - 9)", 10
+                 db "Write the indexes separated by a space!", 10, 0
+
+    shinano_place db "Place your Shinano ship!", 10, 0
+    yamato_place db "Place your Yamato ships!", 10, 0
+    belfast_place db "Place your Belfast ships!", 10, 0
+
+    shinano_error db "The Shinano ship can't be placed there!", 10, 0
+    yamato_error db "The Yamato ship can't be placed there!", 10, 0
+    belfast_error db "The Belfast ship can't be placed there!", 10, 0
+
+    shinano_success db "The Shinano ship was succesfully placed!", 10, 0
+    yamato_success db "The Yamato ship was succesfully placed!", 10, 0
+    belfast_success db "The Belfast ship was succesfully placed!", 10, 0
+
+    wrong_character db "Not a valid input, try again!", 10, 0
+    direction db "Write the ship's direction", 10
+              db "'U' for up", 10
+              db "'D' for down", 10
+              db "'L' for left", 10
+              db "'R' for right", 10, 0
+
+    format_index db "%ld %ld", 0
+    format_char db " %c", 0
+
+
+section .data
+
+    x dq 0
+    y dq 0
+    dir db 0
+
+
+section .text
+
+
+;Validate_index will recieve the starting index (x, y) and the direction
+;The used registers are r8, r9, r10
+validate_input:
+    
+    mov rcx, 1
+
+    cmp r8, 0
+    jl not_valid_input
+
+    cmp r8, 9
+    jg not_valid_input
+
+    cmp r9, 0
+    jl not_valid_input
+
+    cmp r9, 9
+    jg not_valid_input
+
+    cmp r10, 'U'
+    je valid_input
+
+    cmp r10, 'D'
+    je valid_input
+
+    cmp r10, 'L'
+    je valid_input
+
+    cmp r10, 'R'
+    je valid_input
+
+    not_valid_input:
+        xor rcx, rcx
+        
+    valid_input:
+        ret
+
+
+shinano_placement:
+
+    mov rcx, 1
+    shinano_placement_up:
+
+        cmp r10, 'U'
+        jne shinano_placement_down
+
+        xor rax, rax
+        mov rax, r8
+        sub rax, 4
+        cmp rax, 0
+        jl shinano_invalid_placement
+
+        xor rax, rax
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'S'
+        sub rax, 10
+        mov byte [r15 + rax], 's'
+        sub rax, 10
+        mov byte [r15 + rax], 's'
+        sub rax, 10
+        mov byte [r15 + rax], 's'
+        sub rax, 10
+        mov byte [r15 + rax], 's'
+
+        jmp shinano_was_placed
+
+    shinano_placement_down:
+
+        cmp r10, 'D'
+        jne shinano_placement_left
+
+        xor rax, rax
+        mov rax, r8
+        add rax, 4
+        cmp rax, 9
+        jg shinano_invalid_placement
+
+        xor rax, rax
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'S'
+        add rax, 10
+        mov byte [r15 + rax], 's'
+        add rax, 10
+        mov byte [r15 + rax], 's'
+        add rax, 10
+        mov byte [r15 + rax], 's'
+        add rax, 10
+        mov byte [r15 + rax], 's'
+
+        jmp shinano_was_placed
+
+
+    shinano_placement_left:
+
+        cmp r10, 'L'
+        jne shinano_placement_right
+
+        xor rax, rax
+        mov rax, r9
+        sub rax, 4
+        cmp rax, 0
+        jl shinano_invalid_placement
+
+        xor rax, rax
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'S'
+        dec rax
+        mov byte [r15 + rax], 's'
+        dec rax
+        mov byte [r15 + rax], 's'
+        dec rax
+        mov byte [r15 + rax], 's'
+        dec rax
+        mov byte [r15 + rax], 's'
+
+        jmp shinano_was_placed
+
+
+    shinano_placement_right:
+
+        xor rax, rax
+        mov rax, r9
+        add rax, 4
+        cmp rax, 9
+        jg shinano_invalid_placement
+
+        xor rax, rax
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'S'
+        inc rax
+        mov byte [r15 + rax], 's'
+        inc rax
+        mov byte [r15 + rax], 's'
+        inc rax
+        mov byte [r15 + rax], 's'
+        inc rax
+        mov byte [r15 + rax], 's'
+
+        jmp shinano_was_placed
+
+    shinano_invalid_placement:
+        xor rcx, rcx
+    
+    shinano_was_placed:
+        ret
+
+
+
+build:
+
+    push rbp
+    mov rbp, rsp
+
+    xor rdx, rdx
+    xor rbx, rbx
+    xor r15, r15
+
+    ;This is where the grid is stored
+    mov r15, rdi
+
+    mov dl, byte [empty_field]
+    
+    empty:
+
+        mov byte [r15 + rbx], dl
+
+        inc rbx
+        cmp rbx, 99
+        jle empty
+
+
+    mov rdi, divider
+    xor rax, rax
+    call printf
+
+    mov rdi, head_message
+    xor rax, rax
+    call printf
+
+    mov rdi, r15
+    call show
+
+
+    shinano:
+
+        xor r8, r8
+        xor r9, r9
+        xor r10, r10
+
+        mov rdi, shinano_place
+        xor rax, rax
+        call printf
+
+        mov rdi, format_index
+        mov rsi, x
+        mov rdx, y
+        xor rax, rax
+        call scanf
+
+        mov rdi, direction
+        xor rax, rax
+        call printf
+
+        mov rdi, format_char
+        mov rsi, dir
+        xor rax, rax
+        call scanf
+
+        mov r8, [x]
+        mov r9, [y]
+        movzx r10, byte [dir]
+
+        call validate_input
+        cmp rcx, 0
+        jne place_shinano
+    
+        mov rdi, wrong_character
+        xor rax, rax
+        call printf
+        jmp shinano
+
+        place_shinano:
+
+            call shinano_placement
+            cmp rcx, 0
+            jne succes_shinano
+
+            mov rdi, shinano_error
+            xor rax, rax
+            call printf
+            jmp shinano
+
+
+        succes_shinano:
+            mov rdi, shinano_success
+            xor rax, rax
+            call printf
+
+            mov rdi, r15
+            call show
+
+    yamato:
+
+
+    xor eax, eax
+    pop rbp
+    ret
+
+
+
+    

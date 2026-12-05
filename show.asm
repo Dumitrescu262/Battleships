@@ -12,6 +12,10 @@ show:
 
     push rbp
     mov rbp, rsp
+    push rbx
+    push r12
+    push r14
+    sub rsp, 8          ; keep the stack 16-byte aligned for printf
 
     xor rsi, rsi
     xor rbx, rbx
@@ -54,6 +58,10 @@ show:
     call printf
 
     xor eax, eax
+    add rsp, 8
+    pop r14
+    pop r12
+    pop rbx
     pop rbp
     ret
 

@@ -4,7 +4,7 @@ CC       = gcc
 LDFLAGS  = -no-pie -z noexecstack
 
 TARGET = battleships
-OBJS   = main.o show.o
+OBJS   = main.o show.o build.o
 
 all: $(TARGET)
 
@@ -15,7 +15,7 @@ $(TARGET): $(OBJS)
 	$(ASM) $(ASMFLAGS) -o $@ $<
 
 run: $(TARGET)
-	@trap '$(MAKE) --no-print-directory clean' EXIT; trap 'exit 130' INT TERM; ./$(TARGET)
+	./$(TARGET)
 
 clean:
 	rm -f $(OBJS) $(TARGET)
