@@ -7,35 +7,35 @@ extern isdigit
 
 section .rodata
 
+    clear_screen db 27, "[2J", 27, "[3J", 27, "[H", 0
+
     divider db '----------------------------------------------------------------------------------------------', 10, 0
     empty_field db '-', 0
     new_line db "", 10, 0
-
-    head_message db "You have to place one Shinano ship, two Yamato ships and three Belfast ships!", 10
-                 db "The tile you choose will be the ship's head! The indexes start at 0 (0 - 9)", 10
-                 db "Write the indexes separated by a space!", 10, 0
+    index_msg db "Choose the position (two coordinates separated by space)!", 10, 0
 
     shinano_place db "Place your Shinano ship!", 10, 0
     yamato_place db "Place your Yamato ships!", 10, 0
     belfast_place db "Place your Belfast ships!", 10, 0
 
-    shinano_error db "The Shinano ship can't be placed there!", 10, 0
-    yamato_error db "The Yamato ship can't be placed there!", 10, 0
-    belfast_error db "The Belfast ship can't be placed there!", 10, 0
+    shinano_error db "The Shinano ship can't be placed there, try again!", 10, 0
+    yamato_error db "The Yamato ship can't be placed there, try again!", 10, 0
+    belfast_error db "The Belfast ship can't be placed there, try again!", 10, 0
 
     shinano_success db "The Shinano ship was succesfully placed!", 10, 0
     yamato_success db "The Yamato ship was succesfully placed!", 10, 0
     belfast_success db "The Belfast ship was succesfully placed!", 10, 0
 
-    wrong_character db "Not a valid input, try again!", 10, 0
-    direction db "Write the ship's direction", 10
-              db "'U' for up", 10
-              db "'D' for down", 10
-              db "'L' for left", 10
-              db "'R' for right", 10, 0
+    wrong_character db "Coordinates or direction not valid, try again!", 10, 0
+    direction db "Choose the ship's direction", 10
+              db "'D' for down, 'U' for up, 'L' for left, 'R' for right", 10, 0
 
     format_index db "%ld %ld", 0
     format_char db " %c", 0
+
+    placed_shinano db "%ld/%ld Shinano ships", 10, 0
+    placed_yamato db "%ld/%ld Yamato ships", 10, 0
+    placed_belfast db "%ld/%ld Belfast ships", 10, 0
 
 
 section .data
@@ -43,13 +43,11 @@ section .data
     x dq 0
     y dq 0
     dir db 0
+    player_label dq 0
 
 
 section .text
 
-
-;Validate_index will recieve the starting index (x, y) and the direction
-;The used registers are r8, r9, r10
 validate_input:
     
     mov rcx, 1
@@ -572,8 +570,8 @@ build:
     xor rbx, rbx
     xor r15, r15
 
-    ;This is where the grid is stored
     mov r15, rdi
+    mov [player_label], rsi
 
     mov dl, byte [empty_field]
     
@@ -590,7 +588,7 @@ build:
     xor rax, rax
     call printf
 
-    mov rdi, head_message
+    mov rdi, index_msg
     xor rax, rax
     call printf
 
@@ -655,11 +653,29 @@ build:
 
         succes_shinano:
 
+            mov rdi, clear_screen
+            xor rax, rax
+            call printf
+
+            mov rdi, divider
+            xor rax, rax
+            call printf
+
+            mov rdi, [player_label]
+            xor rax, rax
+            call printf
+
             mov rdi, divider
             xor rax, rax
             call printf
 
             mov rdi, shinano_success
+            xor rax, rax
+            call printf
+
+            mov rdi, placed_shinano
+            mov rsi, 1
+            mov rdx, 1
             xor rax, rax
             call printf
 
@@ -729,6 +745,18 @@ build:
 
         succes_yamato:
 
+            mov rdi, clear_screen
+            xor rax, rax
+            call printf
+
+            mov rdi, divider
+            xor rax, rax
+            call printf
+
+            mov rdi, [player_label]
+            xor rax, rax
+            call printf
+
             mov rdi, divider
             xor rax, rax
             call printf
@@ -737,12 +765,23 @@ build:
             xor rax, rax
             call printf
 
+            mov rdi, placed_yamato
+            add rsp, 8
+            pop r11
+            inc r11
+
+            push r11
+            sub rsp, 8
+
+            mov rsi, r11
+            mov rdx, 2
+            call printf
+
             mov rdi, r15
             call show
 
             add rsp, 8
             pop r11
-            inc r11 
             jmp yamato
 
     belfast:
@@ -806,12 +845,36 @@ build:
 
         succes_belfast:
 
+            mov rdi, clear_screen
+            xor rax, rax
+            call printf
+
+            mov rdi, divider
+            xor rax, rax
+            call printf
+
+            mov rdi, [player_label]
+            xor rax, rax
+            call printf
+
             mov rdi, divider
             xor rax, rax
             call printf
 
             mov rdi, belfast_success
             xor rax, rax
+            call printf
+
+            mov rdi, placed_belfast
+            add rsp, 8
+            pop r11
+            mov rsi, 3
+            sub rsi, r11
+            
+            push r11
+            sub rsp, 8
+
+            mov rdx, 3
             call printf
 
             mov rdi, r15
