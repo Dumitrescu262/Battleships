@@ -206,6 +206,199 @@ shinano_placement:
         ret
 
 
+yamato_placement:
+
+    mov rcx, 1
+    yamato_placement_up:
+
+        cmp r10, 'U'
+        jne yamato_placement_down
+
+        xor rax, rax
+        mov rax, r8
+        sub rax, 3
+        cmp rax, 0
+        jl yamato_invalid_placement
+
+        xor rax, rax
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        sub rax, 10
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        sub rax, 10
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        sub rax, 10
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+
+        mov byte [r15 + rax], 'y'
+        add rax, 10
+        mov byte [r15 + rax], 'y'
+        add rax, 10
+        mov byte [r15 + rax], 'y'
+        add rax, 10
+        mov byte [r15 + rax], 'Y'
+
+        jmp yamato_was_placed
+
+    yamato_placement_down:
+
+        cmp r10, 'D'
+        jne yamato_placement_left
+
+        xor rax, rax
+        mov rax, r8
+        add rax, 3
+        cmp rax, 9
+        jg yamato_invalid_placement
+
+        xor rax, rax
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        add rax, 10
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        add rax, 10
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        add rax, 10
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+
+        mov byte [r15 + rax], 'y'
+        sub rax, 10
+        mov byte [r15 + rax], 'y'
+        sub rax, 10
+        mov byte [r15 + rax], 'y'
+        sub rax, 10
+        mov byte [r15 + rax], 'Y'
+
+        jmp yamato_was_placed
+
+
+    yamato_placement_left:
+
+        cmp r10, 'L'
+        jne yamato_placement_right
+
+        xor rax, rax
+        mov rax, r9
+        sub rax, 3
+        cmp rax, 0
+        jl yamato_invalid_placement
+
+        xor rax, rax
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        dec rax
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        dec rax
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        dec rax
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+
+        mov byte [r15 + rax], 'y'
+        inc rax
+        mov byte [r15 + rax], 'y'
+        inc rax
+        mov byte [r15 + rax], 'y'
+        inc rax
+        mov byte [r15 + rax], 'Y'
+
+        jmp yamato_was_placed
+
+
+    yamato_placement_right:
+
+        xor rax, rax
+        mov rax, r9
+        add rax, 3
+        cmp rax, 9
+        jg yamato_invalid_placement
+
+        xor rax, rax
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        inc rax
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        inc rax
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+        inc rax
+        xor rbx, rbx
+        movzx rbx, byte [r15 + rax]
+        cmp rbx, '-'
+        jne yamato_invalid_placement
+
+        mov byte [r15 + rax], 'y'
+        dec rax
+        mov byte [r15 + rax], 'y'
+        dec rax
+        mov byte [r15 + rax], 'y'
+        dec rax
+        mov byte [r15 + rax], 'Y'
+
+        jmp yamato_was_placed
+
+    yamato_invalid_placement:
+        xor rcx, rcx
+    
+    yamato_was_placed:
+        ret
+
+
 
 build:
 
@@ -293,6 +486,11 @@ build:
 
 
         succes_shinano:
+
+            mov rdi, divider
+            xor rax, rax
+            call printf
+
             mov rdi, shinano_success
             xor rax, rax
             call printf
@@ -300,7 +498,83 @@ build:
             mov rdi, r15
             call show
 
+            xor r11, r11
+
     yamato:
+
+        cmp r11, 2
+        jge belfast
+        push r11
+        sub rsp, 8
+
+        mov rdi, yamato_place
+        xor rax, rax
+        call printf
+
+        mov rdi, format_index
+        mov rsi, x
+        mov rdx, y
+        xor rax, rax
+        call scanf
+
+        mov rdi, direction
+        xor rax, rax
+        call printf
+
+        mov rdi, format_char
+        mov rsi, dir
+        xor rax, rax
+        call scanf
+
+        mov r8, [x]
+        mov r9, [y]
+        movzx r10, byte [dir]
+
+        call validate_input
+        cmp rcx, 0
+        jne place_yamato
+    
+        mov rdi, wrong_character
+        xor rax, rax
+        call printf
+        add rsp, 8
+        pop r11
+        jmp yamato
+
+        place_yamato:
+
+            call yamato_placement
+            cmp rcx, 0
+            jne succes_yamato
+
+            mov rdi, yamato_error
+            xor rax, rax
+            call printf
+            add rsp, 8
+            pop r11
+            jmp yamato
+
+
+        succes_yamato:
+
+            mov rdi, divider
+            xor rax, rax
+            call printf
+
+            mov rdi, yamato_success
+            xor rax, rax
+            call printf
+
+            mov rdi, r15
+            call show
+
+            add rsp, 8
+            pop r11
+            inc r11 
+            jmp yamato
+
+    belfast:
+
 
 
     xor eax, eax
