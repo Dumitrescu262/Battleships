@@ -22,6 +22,9 @@ section .bss
     grid1 resb 100
     grid2 resb 100
 
+    helper1 resb 100
+    helper2 resb 100
+
 
 section .text
 
@@ -59,6 +62,8 @@ main:
     xor rax, rax
     call printf
 
+    mov r14, helper1
+    mov r13, 1
     xor rdi, rdi
     lea rdi, grid1
     mov rsi, player1_turn
@@ -76,7 +81,9 @@ main:
     xor rax, rax
     call printf
 
+
 %if 1
+
     mov rdi, divider
     xor rax, rax
     call printf
@@ -85,6 +92,8 @@ main:
     xor rax, rax
     call printf
 
+    mov r14, helper2
+    mov r13, 1
     xor rdi, rdi
     lea rdi, grid2
     mov rsi, player2_turn
@@ -104,7 +113,6 @@ main:
     mov rdi, clear_screen
     xor rax, rax
     call printf
-
 
     mov rdi, grid1
     mov rsi, grid2

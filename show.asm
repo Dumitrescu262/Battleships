@@ -3,7 +3,7 @@ global show
 extern printf
 
 section .rodata
-    format_char db "%c ", 0
+    format_char db "%d ", 0
     new_line db "", 10, 0
 
 section .text

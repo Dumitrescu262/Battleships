@@ -102,15 +102,23 @@ shinano_placement:
         imul rax, 10
         add rax, r9
 
-        mov byte [r15 + rax], 'S'
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
         sub rax, 10
-        mov byte [r15 + rax], 's'
+        inc r13
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         sub rax, 10
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         sub rax, 10
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         sub rax, 10
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+
+        inc r13
 
         jmp shinano_was_placed
 
@@ -130,15 +138,22 @@ shinano_placement:
         imul rax, 10
         add rax, r9
 
-        mov byte [r15 + rax], 'S'
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
+        inc r13
         add rax, 10
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         add rax, 10
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         add rax, 10
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         add rax, 10
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc r13
 
         jmp shinano_was_placed
 
@@ -159,15 +174,22 @@ shinano_placement:
         imul rax, 10
         add rax, r9
 
-        mov byte [r15 + rax], 'S'
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
+        inc r13
         dec rax
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         dec rax
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         dec rax
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         dec rax
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc r13
 
         jmp shinano_was_placed
 
@@ -185,15 +207,22 @@ shinano_placement:
         imul rax, 10
         add rax, r9
 
-        mov byte [r15 + rax], 'S'
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
+        inc r13
         inc rax
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         inc rax
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         inc rax
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
         inc rax
-        mov byte [r15 + rax], 's'
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc r13
 
         jmp shinano_was_placed
 
@@ -243,13 +272,23 @@ yamato_placement:
         cmp rbx, '-'
         jne yamato_invalid_placement
 
-        mov byte [r15 + rax], 'y'
-        add rax, 10
-        mov byte [r15 + rax], 'y'
-        add rax, 10
-        mov byte [r15 + rax], 'y'
-        add rax, 10
-        mov byte [r15 + rax], 'Y'
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
+        inc r13
+        sub rax, 10
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        sub rax, 10
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        sub rax, 10
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc r13
 
         jmp yamato_was_placed
 
@@ -289,13 +328,23 @@ yamato_placement:
         cmp rbx, '-'
         jne yamato_invalid_placement
 
-        mov byte [r15 + rax], 'y'
-        sub rax, 10
-        mov byte [r15 + rax], 'y'
-        sub rax, 10
-        mov byte [r15 + rax], 'y'
-        sub rax, 10
-        mov byte [r15 + rax], 'Y'
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
+        inc r13
+        add rax, 10
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        add rax, 10
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        add rax, 10
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc r13
 
         jmp yamato_was_placed
 
@@ -336,13 +385,23 @@ yamato_placement:
         cmp rbx, '-'
         jne yamato_invalid_placement
 
-        mov byte [r15 + rax], 'y'
-        inc rax
-        mov byte [r15 + rax], 'y'
-        inc rax
-        mov byte [r15 + rax], 'y'
-        inc rax
-        mov byte [r15 + rax], 'Y'
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
+        inc r13
+        dec rax
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        dec rax
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        dec rax
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc r13
 
         jmp yamato_was_placed
 
@@ -380,13 +439,23 @@ yamato_placement:
         cmp rbx, '-'
         jne yamato_invalid_placement
 
-        mov byte [r15 + rax], 'y'
-        dec rax
-        mov byte [r15 + rax], 'y'
-        dec rax
-        mov byte [r15 + rax], 'y'
-        dec rax
-        mov byte [r15 + rax], 'Y'
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
+        inc r13
+        inc rax
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc rax
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc rax
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc r13
 
         jmp yamato_was_placed
 
@@ -431,11 +500,20 @@ belfast_placement:
         cmp rbx, '-'
         jne belfast_invalid_placement
 
-        mov byte [r15 + rax], 'b'
-        add rax, 10
-        mov byte [r15 + rax], 'b'
-        add rax, 10
-        mov byte [r15 + rax], 'B'
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
+        inc r13
+        sub rax, 10
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        sub rax, 10
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc r13
 
         jmp belfast_was_placed
 
@@ -470,11 +548,20 @@ belfast_placement:
         cmp rbx, '-'
         jne belfast_invalid_placement
 
-        mov byte [r15 + rax], 'b'
-        sub rax, 10
-        mov byte [r15 + rax], 'b'
-        sub rax, 10
-        mov byte [r15 + rax], 'B'
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
+        inc r13
+        add rax, 10
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        add rax, 10
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc r13
 
         jmp belfast_was_placed
 
@@ -510,11 +597,20 @@ belfast_placement:
         cmp rbx, '-'
         jne belfast_invalid_placement
 
-        mov byte [r15 + rax], 'b'
-        inc rax
-        mov byte [r15 + rax], 'b'
-        inc rax
-        mov byte [r15 + rax], 'B'
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
+        inc r13
+        dec rax
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        dec rax
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc r13
 
         jmp belfast_was_placed
 
@@ -547,11 +643,20 @@ belfast_placement:
         cmp rbx, '-'
         jne belfast_invalid_placement
 
-        mov byte [r15 + rax], 'b'
-        dec rax
-        mov byte [r15 + rax], 'b'
-        dec rax
-        mov byte [r15 + rax], 'B'
+        mov rax, r8
+        imul rax, 10
+        add rax, r9
+
+        mov byte [r15 + rax], 'X'
+        mov byte [r14 + rax], r13b
+        inc r13
+        inc rax
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc rax
+        mov byte [r15 + rax], 'x'
+        mov byte [r14 + rax], r13b
+        inc r13
 
         jmp belfast_was_placed
 
@@ -566,6 +671,7 @@ build:
     push rbp
     mov rbp, rsp
 
+
     xor rdx, rdx
     xor rbx, rbx
     xor r15, r15
@@ -578,11 +684,14 @@ build:
     empty:
 
         mov byte [r15 + rbx], dl
+        mov byte [r14 + rbx], 0
 
         inc rbx
         cmp rbx, 99
         jle empty
 
+    push r13
+    push r14
 
     mov rdi, divider
     xor rax, rax
@@ -641,7 +750,11 @@ build:
 
         place_shinano:
 
+            pop r14
+            pop r13
             call shinano_placement
+            push r13
+            push r14
             cmp rcx, 0
             jne succes_shinano
 
@@ -731,7 +844,15 @@ build:
 
         place_yamato:
 
+            add rsp, 8
+            pop r11
+            pop r14
+            pop r13
             call yamato_placement
+            push r13
+            push r14
+            push r11
+            sub rsp, 8
             cmp rcx, 0
             jne succes_yamato
 
@@ -831,7 +952,15 @@ build:
 
         place_belfast:
 
+            add rsp, 8
+            pop r11
+            pop r14
+            pop r13
             call belfast_placement
+            push r13
+            push r14
+            push r11
+            sub rsp, 8
             cmp rcx, 0
             jne succes_belfast
 
@@ -892,6 +1021,9 @@ build:
     mov rdi, divider
     xor rax, rax
     call printf
+
+    pop r14
+    pop r13
 
     xor eax, eax
     pop rbp
