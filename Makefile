@@ -4,7 +4,7 @@ CC       = gcc
 LDFLAGS  = -no-pie -z noexecstack
 
 TARGET = battleships
-OBJS   = main.o show.o build.o
+OBJS   = main.o show.o build.o game.o
 
 all: $(TARGET)
 

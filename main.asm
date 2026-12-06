@@ -2,6 +2,7 @@ global main
 
 extern show
 extern build
+extern game
 extern printf
 extern getchar
 
@@ -11,7 +12,7 @@ section .rodata
     clear_screen db 27, "[2J", 27, "[3J", 27, "[H", 0
 
     divider db '----------------------------------------------------------------------------------------------', 10, 0
-    welcome db "Welcome to Battleships! First, let's start by building the boards!", 10, 0
+    welcome db "Welcome to Battleships! Let's start by building the boards!", 10, 0
     head_message db "You have to place one Shinano ship, two Yamato ships and three Belfast ships!", 10
                  db "The tile you choose will be the ship's head! The indexes are numbered 0 through 9!", 10, 0
     player1_turn db "PLAYER 1", 10, 0
@@ -29,6 +30,7 @@ main:
     push rbp
     mov rbp, rsp
 
+%if 1
     mov rdi, clear_screen
     xor rax, rax
     call printf
@@ -74,6 +76,7 @@ main:
     xor rax, rax
     call printf
 
+%if 1
     mov rdi, divider
     xor rax, rax
     call printf
@@ -95,9 +98,20 @@ main:
 
     call getchar
 
+%endif
+%endif
+
     mov rdi, clear_screen
     xor rax, rax
     call printf
+
+
+    mov rdi, grid1
+    mov rsi, grid2
+    mov r12, 6
+    mov r13, 6
+    xor r14, r14
+    call game
     
     xor rax, rax
     pop rbp
