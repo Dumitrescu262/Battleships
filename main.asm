@@ -33,7 +33,7 @@ main:
     push rbp
     mov rbp, rsp
 
-%if 1
+%if 0
     mov rdi, clear_screen
     xor rax, rax
     call printf
@@ -82,7 +82,7 @@ main:
     call printf
 
 
-%if 1
+%endif
 
     mov rdi, divider
     xor rax, rax
@@ -107,8 +107,6 @@ main:
 
     call getchar
 
-%endif
-%endif
 
     mov rdi, clear_screen
     xor rax, rax
@@ -116,6 +114,8 @@ main:
 
     mov rdi, grid1
     mov rsi, grid2
+    mov rdx, helper1
+    mov rcx, helper2
     mov r12, 6
     mov r13, 6
     xor r14, r14

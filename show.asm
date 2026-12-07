@@ -3,7 +3,7 @@ global show
 extern printf
 
 section .rodata
-    format_char db "%d ", 0
+    format_char db "%c ", 0
     new_line db "", 10, 0
 
 section .text
@@ -15,7 +15,11 @@ show:
 
     push rdi
     push rsi
-            
+    push rdx
+    push rcx
+    push r12
+    push r13
+
     xor rsi, rsi
     xor rbx, rbx
     xor r12, r12
@@ -58,9 +62,13 @@ show:
 
     xor eax, eax
 
+    pop r13
+    pop r12
+    pop rcx
+    pop rdx
     pop rsi
     pop rdi
-    
+
     pop rbp
     ret
 

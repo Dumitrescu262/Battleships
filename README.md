@@ -21,3 +21,6 @@ Main - the game - winner message when the other player doesn't have anymore ship
 Shot - message, water, modified matrix
 Build - building the matrix
 Show - printing the matrix in the terminal
+
+rdi - the actual grid, no matter the player
+rdx - the first helper grid
