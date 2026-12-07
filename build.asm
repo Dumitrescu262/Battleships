@@ -896,6 +896,7 @@ build:
 
             mov rsi, r11
             mov rdx, 2
+            xor rax, rax
             call printf
 
             mov rdi, r15
@@ -1004,6 +1005,7 @@ build:
             sub rsp, 8
 
             mov rdx, 3
+            xor rax, rax
             call printf
 
             mov rdi, r15

@@ -37,7 +37,7 @@ section .rodata
     shot_message db "Aim and shoot!", 10, 0
     shot_invalid db "Invalid input, try again!", 10, 0
 
-    count db "The opponent has %ld more ship/s!", 10, 0
+    count db "%ld/6 ships destroyed!", 10, 0
 
 section .data
 
@@ -141,7 +141,8 @@ game:
         call printf
 
         mov rdi, count
-        mov rsi, r13
+        mov rsi, 6
+        sub rsi, r13
         xor rax, rax
         call printf
 
@@ -160,6 +161,22 @@ game:
         call scanf
 
         call getchar
+
+        mov rdi, clear_screen
+        xor rax, rax
+        call printf
+
+        mov rdi, divider
+        xor rax, rax
+        call printf
+
+        mov rdi, player1
+        xor rax, rax
+        call printf
+
+        mov rdi, divider
+        xor rax, rax
+        call printf
 
         pop rcx
         pop rdx
@@ -231,19 +248,11 @@ game:
             push rdx
             push rcx
 
-            mov rdi, divider
-            xor rax, rax
-            call printf
-
             mov rdi, shot_same
             xor rax, rax
             call printf
 
             mov rdi, retry
-            xor rax, rax
-            call printf
-
-            mov rdi, divider
             xor rax, rax
             call printf
 
@@ -272,10 +281,6 @@ game:
                 push rsi
                 push rdx
                 push rcx
-
-                mov rdi, divider
-                xor rax, rax
-                call printf
 
                 mov rdi, miss
                 xor rax, rax
@@ -341,8 +346,6 @@ game:
                         inc r8
                         jmp try1_loop
 
-                    jmp end_shoot_function_player1
-
 
                     try2:
 
@@ -386,8 +389,6 @@ game:
 
                         inc r8
                         jmp try2_loop
-
-                    jmp end_shoot_function_player1
 
 
                     try3:
@@ -433,8 +434,6 @@ game:
                         inc r8
                         jmp try3_loop
 
-                    jmp end_shoot_function_player1
-
 
                     try4:
 
@@ -479,8 +478,6 @@ game:
                         inc r8
                         jmp try4_loop
 
-                    jmp end_shoot_function_player1
-
                     try5:
 
                     cmp r9, 9
@@ -524,8 +521,6 @@ game:
                         inc r8
                         jmp try5_loop
 
-                    jmp end_shoot_function_player1
-
                     try6:
 
                     mov byte [rsi + rax], 'O'
@@ -564,9 +559,7 @@ game:
                         try6_loop_inc:
 
                         inc r8
-                        jmp try5_loop
-
-                    jmp end_shoot_function_player1
+                        jmp try6_loop
 
 
                 missed_head_player1:
@@ -656,7 +649,8 @@ game:
             push rcx
 
             mov rdi, count
-            mov rsi, r13
+            mov rsi, 6
+            sub rsi, r13
             xor rax, rax
             call printf
 
@@ -741,7 +735,8 @@ game:
         call printf
 
         mov rdi, count
-        mov rsi, r12
+        mov rsi, 6
+        sub rsi, r12
         xor rax, rax
         call printf
 
@@ -761,6 +756,22 @@ game:
 
         call getchar
 
+        mov rdi, clear_screen
+        xor rax, rax
+        call printf
+
+        mov rdi, divider
+        xor rax, rax
+        call printf
+
+        mov rdi, player2
+        xor rax, rax
+        call printf
+
+        mov rdi, divider
+        xor rax, rax
+        call printf
+
         pop rcx
         pop rdx
         pop rsi
@@ -770,7 +781,7 @@ game:
         mov r9, [y]
 
         call validate_input_shot
-        cmp rcx, 0
+        cmp r15, 0
         jne valid_player2
 
         push rdi
@@ -814,6 +825,414 @@ game:
 
         valid_player2:
 
+            xor rax, rax
+            mov rax, r8
+            imul rax, 10
+            add rax, r9
+
+
+            xor rbx, rbx
+            mov bl, byte [rcx + rax]
+            cmp bl, 0
+            jge shoot_function_player2
+
+            push rdi
+            push rsi
+            push rdx
+            push rcx
+
+            mov rdi, shot_same
+            xor rax, rax
+            call printf
+
+            mov rdi, retry
+            xor rax, rax
+            call printf
+
+            call getchar
+
+            pop rcx
+            pop rdx
+            pop rsi
+            pop rdi
+
+            jmp player2_retry
+
+
+            shoot_function_player2:
+
+                xor r8, r8
+                xor r9, r9
+                mov r8b, byte [rsi + rax]
+                cmp r8b, '-'
+                jne player2_hit_ship
+
+                mov byte [rsi + rax], 'O'
+                mov byte [rcx + rax], -100
+
+                push rdi
+                push rsi
+                push rdx
+                push rcx
+
+                mov rdi, miss
+                xor rax, rax
+                call printf
+
+                pop rcx
+                pop rdx
+                pop rsi
+                pop rdi
+
+                jmp end_shoot_function_player2
+
+
+                player2_hit_ship:
+
+                    mov r9b, byte [rcx + rax]
+                    and r9, 1
+                    cmp r9, 0
+                    je missed_head_player2
+                    dec r12
+
+                    hit_head_player2:
+
+                    mov r9b, byte [rcx + rax]
+                    cmp r9, 1
+                    jne try22
+
+                    mov byte [rsi + rax], 'O'
+                    neg r9
+                    mov byte [rcx + rax], r9b
+
+                    push rdi
+                    push rsi
+                    push rdx
+                    push rcx
+
+                    mov rdi, destroy_shinano
+                    xor rax, rax
+                    call printf
+
+                    pop rcx
+                    pop rdx
+                    pop rsi
+                    pop rdi
+
+                    xor r8, r8
+
+                    try12_loop:
+
+                        cmp r8, 100
+                        jge end_shoot_function_player2
+
+                        xor r9, r9
+                        mov r9b, byte [rcx + r8]
+                        cmp r9, 2
+                        jne try12_loop_inc
+
+                        mov byte [rcx + r8], 0
+                        mov byte [rsi + r8], '-'
+
+                        try12_loop_inc:
+
+                        inc r8
+                        jmp try12_loop
+
+
+                    try22:
+
+                    cmp r9, 3
+                    jne try32
+
+                    mov byte [rsi + rax], 'O'
+                    neg r9
+                    mov byte [rcx + rax], r9b
+
+                    push rdi
+                    push rsi
+                    push rdx
+                    push rcx
+
+                    mov rdi, destroy_yamato
+                    xor rax, rax
+                    call printf
+
+                    pop rcx
+                    pop rdx
+                    pop rsi
+                    pop rdi
+
+                    xor r8, r8
+
+                    try22_loop:
+
+                        cmp r8, 100
+                        jge end_shoot_function_player2
+
+                        xor r9, r9
+                        mov r9b, byte [rcx + r8]
+                        cmp r9, 4
+                        jne try22_loop_inc
+
+                        mov byte [rcx + r8], 0
+                        mov byte [rsi + r8], '-'
+
+                        try22_loop_inc:
+
+                        inc r8
+                        jmp try22_loop
+
+
+                    try32:
+
+                    cmp r9, 5
+                    jne try42
+
+                    mov byte [rsi + rax], 'O'
+                    neg r9
+                    mov byte [rcx + rax], r9b
+
+                    push rdi
+                    push rsi
+                    push rdx
+                    push rcx
+
+                    mov rdi, destroy_yamato
+                    xor rax, rax
+                    call printf
+
+                    pop rcx
+                    pop rdx
+                    pop rsi
+                    pop rdi
+
+                    xor r8, r8
+
+                    try32_loop:
+
+                        cmp r8, 100
+                        jge end_shoot_function_player2
+
+                        xor r9, r9
+                        mov r9b, byte [rcx + r8]
+                        cmp r9, 6
+                        jne try32_loop_inc
+
+                        mov byte [rcx + r8], 0
+                        mov byte [rsi + r8], '-'
+
+                        try32_loop_inc:
+
+                        inc r8
+                        jmp try32_loop
+
+
+                    try42:
+
+                    cmp r9, 7
+                    jne try52
+
+                    mov byte [rsi + rax], 'O'
+                    neg r9
+                    mov byte [rcx + rax], r9b
+
+                    push rdi
+                    push rsi
+                    push rdx
+                    push rcx
+
+                    mov rdi, destroy_belfast
+                    xor rax, rax
+                    call printf
+
+                    pop rcx
+                    pop rdx
+                    pop rsi
+                    pop rdi
+
+                    xor r8, r8
+
+                    try42_loop:
+
+                        cmp r8, 100
+                        jge end_shoot_function_player2
+
+                        xor r9, r9
+                        mov r9b, byte [rcx + r8]
+                        cmp r9, 8
+                        jne try42_loop_inc
+
+                        mov byte [rcx + r8], 0
+                        mov byte [rsi + r8], '-'
+
+                        try42_loop_inc:
+
+                        inc r8
+                        jmp try42_loop
+
+                    try52:
+
+                    cmp r9, 9
+                    jne try62
+
+                    mov byte [rsi + rax], 'O'
+                    neg r9
+                    mov byte [rcx + rax], r9b
+
+                    push rdi
+                    push rsi
+                    push rdx
+                    push rcx
+
+                    mov rdi, destroy_belfast
+                    xor rax, rax
+                    call printf
+
+                    pop rcx
+                    pop rdx
+                    pop rsi
+                    pop rdi
+
+                    xor r8, r8
+
+                    try52_loop:
+
+                        cmp r8, 100
+                        jge end_shoot_function_player2
+
+                        xor r9, r9
+                        mov r9b, byte [rcx + r8]
+                        cmp r9, 10
+                        jne try52_loop_inc
+
+                        mov byte [rcx + r8], 0
+                        mov byte [rsi + r8], '-'
+
+                        try52_loop_inc:
+
+                        inc r8
+                        jmp try52_loop
+
+                    try62:
+
+                    mov byte [rsi + rax], 'O'
+                    neg r9
+                    mov byte [rcx + rax], r9b
+
+                    push rdi
+                    push rsi
+                    push rdx
+                    push rcx
+
+                    mov rdi, destroy_belfast
+                    xor rax, rax
+                    call printf
+
+                    pop rcx
+                    pop rdx
+                    pop rsi
+                    pop rdi
+
+                    xor r8, r8
+
+                    try62_loop:
+
+                        cmp r8, 100
+                        jge end_shoot_function_player2
+
+                        xor r9, r9
+                        mov r9b, byte [rcx + r8]
+                        cmp r9, 12
+                        jne try62_loop_inc
+
+                        mov byte [rcx + r8], 0
+                        mov byte [rsi + r8], '-'
+
+                        try62_loop_inc:
+
+                        inc r8
+                        jmp try62_loop
+
+
+                missed_head_player2:
+
+                    mov r9b, byte [rcx + rax]
+                    cmp r9b, 2
+                    jne yamato_player2
+
+                    neg r9
+                    mov byte [rcx + rax], r9b
+                    mov byte [rsi + rax], 'O'
+
+                    push rdi
+                    push rsi
+                    push rdx
+                    push rcx
+
+                    mov rdi, hit_shinano
+                    xor rax, rax
+                    call printf
+                    pop rcx
+                    pop rdx
+                    pop rsi
+                    pop rdi
+
+
+                    jmp end_shoot_function_player2
+
+
+                    yamato_player2:
+
+                    cmp r9b, 7
+                    jg belfast_player2
+
+                    neg r9
+                    mov byte [rcx + rax], r9b
+                    mov byte [rsi + rax], 'O'
+
+                    push rdi
+                    push rsi
+                    push rdx
+                    push rcx
+
+                    mov rdi, hit_yamato
+                    xor rax, rax
+                    call printf
+
+                    pop rcx
+                    pop rdx
+                    pop rsi
+                    pop rdi
+
+
+                    jmp end_shoot_function_player2
+
+
+                    belfast_player2:
+
+                    neg r9
+                    mov byte [rcx + rax], r9b
+                    mov byte [rsi + rax], 'O'
+
+                    push rdi
+                    push rsi
+                    push rdx
+                    push rcx
+
+                    mov rdi, hit_belfast
+                    xor rax, rax
+                    call printf
+
+                    pop rcx
+                    pop rdx
+                    pop rsi
+                    pop rdi
+
+
+
+            end_shoot_function_player2:
+
             cmp r12, 0
             jle player2_vict
 
@@ -821,6 +1240,12 @@ game:
             push rsi
             push rdx
             push rcx
+
+            mov rdi, count
+            mov rsi, 6
+            sub rsi, r12
+            xor rax, rax
+            call printf
 
             mov rdi, end_turn
             xor rax, rax
@@ -845,6 +1270,10 @@ game:
         push rsi
         push rdx
         push rcx
+
+        mov rdi, clear_screen
+        xor rax, rax
+        call printf
 
         mov rdi, divider
         xor rax, rax
@@ -872,6 +1301,10 @@ game:
         push rsi
         push rdx
         push rcx
+
+        mov rdi, clear_screen
+        xor rax, rax
+        call printf
 
         mov rdi, divider
         xor rax, rax
