@@ -345,9 +345,8 @@ game:
                 cmp r8b, '-'
                 jne player1_hit_ship
 
-                mov byte [rsi + rax], 'O'
                 mov byte [rcx + rax], -100
-                mov byte [r11 + rax], 'O'
+                mov byte [r11 + rax], 'o'
 
                 push rdi
                 push rsi
@@ -384,10 +383,10 @@ game:
                     cmp r9, 1
                     jne try2
 
-                    mov byte [rsi + rax], 'O'
+                    mov byte [rsi + rax], '-'
                     neg r9
                     mov byte [rcx + rax], r9b
-                    mov byte [r11 + rax], 'O'
+                    mov byte [r11 + rax], 'X'
 
                     push rdi
                     push rsi
@@ -416,10 +415,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 2
+                        cmp r9b, -2
+                        je try1_change
+                        cmp r9b, 2
                         jne try1_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try1_change:
                         mov byte [rsi + r8], '-'
 
                         try1_loop_inc:
@@ -433,8 +436,8 @@ game:
                     cmp r9, 3
                     jne try3
 
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r11 + rax], 'O'
+                    mov byte [rsi + rax], '-'
+                    mov byte [r11 + rax], 'X'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -465,10 +468,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 4
+                        cmp r9b, -4
+                        je try2_change
+                        cmp r9b, 4
                         jne try2_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try2_change:
                         mov byte [rsi + r8], '-'
 
                         try2_loop_inc:
@@ -482,8 +489,8 @@ game:
                     cmp r9, 5
                     jne try4
 
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r11 + rax], 'O'
+                    mov byte [rsi + rax], '-'
+                    mov byte [r11 + rax], 'X'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -514,10 +521,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 6
+                        cmp r9b, -6
+                        je try3_change
+                        cmp r9b, 6
                         jne try3_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try3_change:
                         mov byte [rsi + r8], '-'
 
                         try3_loop_inc:
@@ -531,8 +542,8 @@ game:
                     cmp r9, 7
                     jne try5
 
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r11 + rax], 'O'
+                    mov byte [rsi + rax], '-'
+                    mov byte [r11 + rax], 'X'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -563,10 +574,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 8
+                        cmp r9b, -8
+                        je try4_change
+                        cmp r9b, 8
                         jne try4_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try4_change:
                         mov byte [rsi + r8], '-'
 
                         try4_loop_inc:
@@ -579,8 +594,8 @@ game:
                     cmp r9, 9
                     jne try6
 
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r11 + rax], 'O'
+                    mov byte [rsi + rax], '-'
+                    mov byte [r11 + rax], 'X'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -611,10 +626,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 10
+                        cmp r9b, -10
+                        je try5_change
+                        cmp r9b, 10
                         jne try5_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try5_change:
                         mov byte [rsi + r8], '-'
 
                         try5_loop_inc:
@@ -624,8 +643,8 @@ game:
 
                     try6:
 
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r11 + rax], 'O'
+                    mov byte [rsi + rax], '-'
+                    mov byte [r11 + rax], 'X'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -656,10 +675,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 12
+                        cmp r9b, -12
+                        je try6_change
+                        cmp r9b, 12
                         jne try6_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try6_change:
                         mov byte [rsi + r8], '-'
 
                         try6_loop_inc:
@@ -676,8 +699,7 @@ game:
 
                     neg r9
                     mov byte [rcx + rax], r9b
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r11 + rax], 'O'
+                    mov byte [r11 + rax], 'x'
 
                     push rdi
                     push rsi
@@ -707,8 +729,7 @@ game:
 
                     neg r9
                     mov byte [rcx + rax], r9b
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r11 + rax], 'O'
+                    mov byte [r11 + rax], 'x'
 
                     push rdi
                     push rsi
@@ -736,8 +757,7 @@ game:
 
                     neg r9
                     mov byte [rcx + rax], r9b
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r11 + rax], 'O'
+                    mov byte [r11 + rax], 'x'
 
                     push rdi
                     push rsi
@@ -1062,9 +1082,8 @@ game:
                 cmp r8b, '-'
                 jne player2_hit_ship
 
-                mov byte [rsi + rax], 'O'
                 mov byte [rcx + rax], -100
-                mov byte [r10 + rax], 'O'
+                mov byte [r10 + rax], 'o'
 
                 push rdi
                 push rsi
@@ -1101,8 +1120,8 @@ game:
                     cmp r9, 1
                     jne try22
 
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r10 + rax], 'O'
+                    mov byte [rsi + rax], '-'
+                    mov byte [r10 + rax], 'X'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -1133,10 +1152,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 2
+                        cmp r9b, -2
+                        je try12_change
+                        cmp r9b, 2
                         jne try12_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try12_change:
                         mov byte [rsi + r8], '-'
 
                         try12_loop_inc:
@@ -1150,8 +1173,8 @@ game:
                     cmp r9, 3
                     jne try32
 
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r10 + rax], 'O'
+                    mov byte [rsi + rax], '-'
+                    mov byte [r10 + rax], 'X'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -1182,10 +1205,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 4
+                        cmp r9b, -4
+                        je try22_change
+                        cmp r9b, 4
                         jne try22_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try22_change:
                         mov byte [rsi + r8], '-'
 
                         try22_loop_inc:
@@ -1199,8 +1226,8 @@ game:
                     cmp r9, 5
                     jne try42
 
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r10 + rax], 'O'
+                    mov byte [rsi + rax], '-'
+                    mov byte [r10 + rax], 'X'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -1231,10 +1258,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 6
+                        cmp r9b, -6
+                        je try32_change
+                        cmp r9b, 6
                         jne try32_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try32_change:
                         mov byte [rsi + r8], '-'
 
                         try32_loop_inc:
@@ -1248,8 +1279,8 @@ game:
                     cmp r9, 7
                     jne try52
 
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r10 + rax], 'O'
+                    mov byte [rsi + rax], '-'
+                    mov byte [r10 + rax], 'X'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -1280,10 +1311,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 8
+                        cmp r9b, -8
+                        je try42_change
+                        cmp r9b, 8
                         jne try42_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try42_change:
                         mov byte [rsi + r8], '-'
 
                         try42_loop_inc:
@@ -1296,8 +1331,8 @@ game:
                     cmp r9, 9
                     jne try62
 
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r10 + rax], 'O'
+                    mov byte [rsi + rax], '-'
+                    mov byte [r10 + rax], 'X'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -1328,10 +1363,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 10
+                        cmp r9b, -10
+                        je try52_change
+                        cmp r9b, 10
                         jne try52_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try52_change:
                         mov byte [rsi + r8], '-'
 
                         try52_loop_inc:
@@ -1341,8 +1380,8 @@ game:
 
                     try62:
 
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r10 + rax], 'O'
+                    mov byte [rsi + rax], '-'
+                    mov byte [r10 + rax], 'X'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -1373,10 +1412,14 @@ game:
 
                         xor r9, r9
                         mov r9b, byte [rcx + r8]
-                        cmp r9, 12
+                        cmp r9b, -12
+                        je try62_change
+                        cmp r9b, 12
                         jne try62_loop_inc
 
                         mov byte [rcx + r8], 0
+
+                        try62_change:
                         mov byte [rsi + r8], '-'
 
                         try62_loop_inc:
@@ -1393,8 +1436,7 @@ game:
 
                     neg r9
                     mov byte [rcx + rax], r9b
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r10 + rax], 'O'
+                    mov byte [r10 + rax], 'x'
 
                     push rdi
                     push rsi
@@ -1424,8 +1466,7 @@ game:
 
                     neg r9
                     mov byte [rcx + rax], r9b
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r10 + rax], 'O'
+                    mov byte [r10 + rax], 'x'
 
                     push rdi
                     push rsi
@@ -1453,8 +1494,7 @@ game:
 
                     neg r9
                     mov byte [rcx + rax], r9b
-                    mov byte [rsi + rax], 'O'
-                    mov byte [r10 + rax], 'O'
+                    mov byte [r10 + rax], 'x'
 
                     push rdi
                     push rsi
