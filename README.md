@@ -16,7 +16,8 @@ Two admirals, one terminal, six ships each. Hide your fleet, take turns firing a
 ## ✨ Features
 
 - 🎮 **Local two-player mode** on a single terminal (hot-seat)
-- 🗺️ **10×10 grid** for each player
+- 🗺️ **10×10 grid** for each player, printed with **numbered rows and columns**
+- 🔭 **Shot-tracking board** — next to your own fleet you see every tile you have fired at on the enemy's waters
 - 🚢 **Three ship classes** with different lengths
 - 🎯 **Head-shot mechanic** — hit a ship's head and the whole ship goes down
 - ✅ **Input validation** — board limits, ship collisions and repeated shots are all checked
@@ -67,22 +68,23 @@ make clean
 
 Each player has a **10×10** grid. Rows and columns are numbered **0 to 9**, and a position is given as **two numbers separated by a space**: first the **row**, then the **column**.
 
+Every board is printed with the column numbers on top and the row numbers on the left:
+
 ```
-      column →
-      0 1 2 3 4 5 6 7 8 9
-row 0 - - - - - - - - - -
- ↓  1 - - X x x - - - - -
-    2 - - - - - - - - - -
-    3 - - - - - - - X - -
-    4 - - - - - - - x - -
-    5 - - - - - - - x - -
-    6 - - - - - - - - - -
-    ...
+  0 1 2 3 4 5 6 7 8 9
+0 - - - - - - - - - -
+1 - - X x x - - - - -
+2 - - - - - - - - - -
+3 - - - - - - - X - -
+4 - - - - - - - x - -
+5 - - - - - - - x - -
+6 - - - - - - - - - -
+...
 ```
 
 | Symbol | Meaning                          |
 |:------:|----------------------------------|
-| `-`    | Empty water                      |
+| `-`    | Empty water (or a tile you haven't shot yet, on the shot-tracking board) |
 | `X`    | Head of a ship                   |
 | `x`    | Body of a ship                   |
 | `O`    | A tile that has been shot        |
@@ -99,7 +101,7 @@ Each player has **6 ships**:
 
 ### Phase 1 — Placing Ships
 
-Player 1 places their fleet first, then Player 2. For each ship:
+Player 1 places their fleet first, then Player 2. At the start, your empty board is printed so you can see the coordinates. For each ship:
 
 1. **Choose the head position**: type the row and the column, e.g. `3 7`.
 2. **Choose the direction** in which the body extends from the head:
@@ -121,7 +123,11 @@ After each ship is placed, your board is printed so you can see your fleet. When
 
 The players take turns, **one shot per turn**. On your turn:
 
-1. Press **ENTER** to see your own board and how many enemy ships you have destroyed so far.
+1. Press **ENTER** to see the boards. Two boards are printed:
+   - **your board** (on top): your fleet, with `O` on every tile the opponent has shot;
+   - **the shot-tracking board** (below): the enemy's waters, with `O` on every tile you have shot. The enemy's ships stay hidden.
+
+   Below them you can see how many enemy ships you have destroyed so far.
 2. Type the coordinates of your target (`row column`), e.g. `4 2`.
 3. The game tells you what happened:
 
@@ -155,10 +161,11 @@ Battleships/
 └── LICENSE     # MIT License
 ```
 
-**How it works internally:** each player has two 100-byte arrays:
+**How it works internally:** each player has three 100-byte arrays:
 
 - a **visible grid** holding the characters shown on screen (`-`, `X`, `x`, `O`);
-- a **helper grid** that records which ship owns every tile and which tile is its head. This lets the game sink a whole ship when its head is hit, and detect tiles that were already shot.
+- a **helper grid** that records which ship owns every tile and which tile is its head. This lets the game sink a whole ship when its head is hit, and detect tiles that were already shot;
+- a **hit board** that starts filled with `-` and gets an `O` on every tile the opponent fires at. It is printed as the opponent's shot-tracking board and never shows where the ships are.
 
 The game uses the C standard library (`printf`, `scanf`, `getchar`) for input and output, and ANSI escape codes to clear the screen between turns.
 

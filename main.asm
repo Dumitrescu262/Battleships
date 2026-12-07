@@ -25,6 +25,9 @@ section .bss
     helper1 resb 100
     helper2 resb 100
 
+    hit_board1 resb 100
+    hit_board2 resb 100
+
 
 section .text
 
@@ -67,6 +70,7 @@ main:
     xor rdi, rdi
     lea rdi, grid1
     mov rsi, player1_turn
+    mov r10, hit_board1
     call build
 
     call getchar
@@ -95,6 +99,7 @@ main:
     xor rdi, rdi
     lea rdi, grid2
     mov rsi, player2_turn
+    mov r10, hit_board2
     call build
 
     call getchar
@@ -117,6 +122,8 @@ main:
     mov r12, 6
     mov r13, 6
     xor r14, r14
+    mov r10, hit_board1
+    mov r11, hit_board2
     call game
     
     xor rax, rax

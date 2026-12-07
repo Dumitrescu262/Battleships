@@ -8,8 +8,6 @@ extern getchar
 section .rodata
 
     miss db "You have missed!", 10, 0
-    ships_to_go db "You have %lld more ships to go!", 10, 0
-    board_message db "This is your board ", 10, 0
 
     hit_shinano db "You have hit a Shinano ship!", 10, 0
     destroy_shinano db "You have destroyed a Shinano ship!", 10, 0
@@ -19,7 +17,7 @@ section .rodata
     destroy_belfast db "You have destroyed a Belfast ship!", 10, 0
 
     end_turn db "Press ENTER to end your turn...", 10, 0
-    see_board db "Press ENTER to see your board...", 10, 0
+    see_board db "Press ENTER to see the boards...", 10, 0
     retry db "Press ENTER to retry...", 10, 0
     clear_screen db 27, "[2J", 27, "[3J", 27, "[H", 0
 
@@ -36,6 +34,9 @@ section .rodata
     shot_input db "%ld %ld", 0
     shot_message db "Aim and shoot!", 10, 0
     shot_invalid db "Invalid input, try again!", 10, 0
+
+    your_grid db "Your board", 10, 0
+    opponent_grid db "The opponent's board", 10, 0
 
     count db "%ld/6 ships destroyed!", 10, 0
 
@@ -85,6 +86,8 @@ game:
         push rsi
         push rdx
         push rcx
+        push r10
+        push r11
 
         mov rdi, clear_screen
         xor rax, rax
@@ -124,17 +127,75 @@ game:
         xor rax, rax
         call printf
 
+        mov rdi, your_grid
+        xor rax, rax
+        call printf
+
+        mov rdi, divider
+        xor rax, rax
+        call printf
+
+        pop r11
+        pop r10
         pop rcx
         pop rdx
         pop rsi
         pop rdi
 
+        push r10
+        push r11
+
         call show
+
+        pop r11
+        pop r10
 
         push rdi
         push rsi
         push rdx
         push rcx
+        push r10
+        push r11
+
+        mov rdi, divider
+        xor rax, rax
+        call printf
+
+        mov rdi, opponent_grid
+        xor rax, rax
+        call printf
+
+        mov rdi, divider
+        xor rax, rax
+        call printf
+
+        pop r11
+        pop r10
+        pop rcx
+        pop rdx
+        pop rsi
+        pop rdi    
+
+        push rdi
+        push r10
+        push r11
+        sub rsp, 8
+
+        mov rdi, r11
+        call show
+
+        add rsp, 8
+        pop r11
+        pop r10
+        pop rdi
+
+        push rdi
+        push rsi
+        push rdx
+        push rcx
+        push r10
+        push r11
+
 
         mov rdi, divider
         xor rax, rax
@@ -178,6 +239,8 @@ game:
         xor rax, rax
         call printf
 
+        pop r11
+        pop r10
         pop rcx
         pop rdx
         pop rsi
@@ -194,6 +257,8 @@ game:
         push rsi
         push rdx
         push rcx
+        push r10
+        push r11
 
         mov rdi, clear_screen
         xor rax, rax
@@ -221,6 +286,8 @@ game:
 
         call getchar
 
+        pop r11
+        pop r10
         pop rcx
         pop rdx
         pop rsi
@@ -247,6 +314,8 @@ game:
             push rsi
             push rdx
             push rcx
+            push r10
+            push r11
 
             mov rdi, shot_same
             xor rax, rax
@@ -258,6 +327,8 @@ game:
 
             call getchar
 
+            pop r11
+            pop r10
             pop rcx
             pop rdx
             pop rsi
@@ -276,16 +347,21 @@ game:
 
                 mov byte [rsi + rax], 'O'
                 mov byte [rcx + rax], -100
+                mov byte [r11 + rax], 'O'
 
                 push rdi
                 push rsi
                 push rdx
                 push rcx
+                push r10
+                push r11
 
                 mov rdi, miss
                 xor rax, rax
                 call printf
 
+                pop r11
+                pop r10
                 pop rcx
                 pop rdx
                 pop rsi
@@ -311,16 +387,21 @@ game:
                     mov byte [rsi + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
+                    mov byte [r11 + rax], 'O'
 
                     push rdi
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_shinano
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -353,6 +434,7 @@ game:
                     jne try3
 
                     mov byte [rsi + rax], 'O'
+                    mov byte [r11 + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -360,11 +442,15 @@ game:
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_yamato
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -397,6 +483,7 @@ game:
                     jne try4
 
                     mov byte [rsi + rax], 'O'
+                    mov byte [r11 + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -404,11 +491,15 @@ game:
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_yamato
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -441,6 +532,7 @@ game:
                     jne try5
 
                     mov byte [rsi + rax], 'O'
+                    mov byte [r11 + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -448,11 +540,15 @@ game:
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_belfast
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -484,6 +580,7 @@ game:
                     jne try6
 
                     mov byte [rsi + rax], 'O'
+                    mov byte [r11 + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -491,11 +588,15 @@ game:
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_belfast
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -524,6 +625,7 @@ game:
                     try6:
 
                     mov byte [rsi + rax], 'O'
+                    mov byte [r11 + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -531,11 +633,15 @@ game:
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_belfast
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -571,15 +677,20 @@ game:
                     neg r9
                     mov byte [rcx + rax], r9b
                     mov byte [rsi + rax], 'O'
+                    mov byte [r11 + rax], 'O'
 
                     push rdi
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, hit_shinano
                     xor rax, rax
                     call printf
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -597,16 +708,21 @@ game:
                     neg r9
                     mov byte [rcx + rax], r9b
                     mov byte [rsi + rax], 'O'
+                    mov byte [r11 + rax], 'O'
 
                     push rdi
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, hit_yamato
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -621,16 +737,21 @@ game:
                     neg r9
                     mov byte [rcx + rax], r9b
                     mov byte [rsi + rax], 'O'
+                    mov byte [r11 + rax], 'O'
 
                     push rdi
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, hit_belfast
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -647,6 +768,8 @@ game:
             push rsi
             push rdx
             push rcx
+            push r10
+            push r11
 
             mov rdi, count
             mov rsi, 6
@@ -660,6 +783,8 @@ game:
 
             call getchar
 
+            pop r11
+            pop r10
             pop rcx
             pop rdx
             pop rsi
@@ -679,6 +804,8 @@ game:
         push rsi
         push rdx
         push rcx
+        push r10
+        push r11
 
         mov rdi, clear_screen
         xor rax, rax
@@ -718,17 +845,75 @@ game:
         xor rax, rax
         call printf
 
+        mov rdi, your_grid
+        xor rax, rax
+        call printf
+
+        mov rdi, divider
+        xor rax, rax
+        call printf
+
+        pop r11
+        pop r10
         pop rcx
         pop rdx
         pop rsi
         pop rdi
 
+        push r10
+        push r11
+
         call show
+
+        pop r11
+        pop r10
+
 
         push rdi
         push rsi
         push rdx
         push rcx
+        push r10
+        push r11
+
+        mov rdi, divider
+        xor rax, rax
+        call printf
+
+        mov rdi, opponent_grid
+        xor rax, rax
+        call printf
+
+        mov rdi, divider
+        xor rax, rax
+        call printf
+
+        pop r11
+        pop r10
+        pop rcx
+        pop rdx
+        pop rsi
+        pop rdi
+
+        push rdi
+        push r10
+        push r11
+        sub rsp, 8
+
+        mov rdi, r10
+        call show
+
+        add rsp, 8
+        pop r11
+        pop r10
+        pop rdi
+
+        push rdi
+        push rsi
+        push rdx
+        push rcx
+        push r10
+        push r11
 
         mov rdi, divider
         xor rax, rax
@@ -772,6 +957,8 @@ game:
         xor rax, rax
         call printf
 
+        pop r11
+        pop r10
         pop rcx
         pop rdx
         pop rsi
@@ -788,6 +975,8 @@ game:
         push rsi
         push rdx
         push rcx
+        push r10
+        push r11
 
         mov rdi, clear_screen
         xor rax, rax
@@ -815,6 +1004,8 @@ game:
 
         call getchar
 
+        pop r11
+        pop r10
         pop rcx
         pop rdx
         pop rsi
@@ -840,6 +1031,8 @@ game:
             push rsi
             push rdx
             push rcx
+            push r10
+            push r11
 
             mov rdi, shot_same
             xor rax, rax
@@ -851,6 +1044,8 @@ game:
 
             call getchar
 
+            pop r11
+            pop r10
             pop rcx
             pop rdx
             pop rsi
@@ -869,16 +1064,21 @@ game:
 
                 mov byte [rsi + rax], 'O'
                 mov byte [rcx + rax], -100
+                mov byte [r10 + rax], 'O'
 
                 push rdi
                 push rsi
                 push rdx
                 push rcx
+                push r10
+                push r11
 
                 mov rdi, miss
                 xor rax, rax
                 call printf
 
+                pop r11
+                pop r10
                 pop rcx
                 pop rdx
                 pop rsi
@@ -902,6 +1102,7 @@ game:
                     jne try22
 
                     mov byte [rsi + rax], 'O'
+                    mov byte [r10 + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -909,11 +1110,15 @@ game:
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_shinano
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -946,6 +1151,7 @@ game:
                     jne try32
 
                     mov byte [rsi + rax], 'O'
+                    mov byte [r10 + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -953,11 +1159,15 @@ game:
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_yamato
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -990,6 +1200,7 @@ game:
                     jne try42
 
                     mov byte [rsi + rax], 'O'
+                    mov byte [r10 + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -997,11 +1208,15 @@ game:
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_yamato
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -1034,6 +1249,7 @@ game:
                     jne try52
 
                     mov byte [rsi + rax], 'O'
+                    mov byte [r10 + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -1041,11 +1257,15 @@ game:
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_belfast
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -1077,6 +1297,7 @@ game:
                     jne try62
 
                     mov byte [rsi + rax], 'O'
+                    mov byte [r10 + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -1084,11 +1305,15 @@ game:
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_belfast
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -1117,6 +1342,7 @@ game:
                     try62:
 
                     mov byte [rsi + rax], 'O'
+                    mov byte [r10 + rax], 'O'
                     neg r9
                     mov byte [rcx + rax], r9b
 
@@ -1124,11 +1350,15 @@ game:
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, destroy_belfast
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -1164,15 +1394,20 @@ game:
                     neg r9
                     mov byte [rcx + rax], r9b
                     mov byte [rsi + rax], 'O'
+                    mov byte [r10 + rax], 'O'
 
                     push rdi
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, hit_shinano
                     xor rax, rax
                     call printf
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -1190,16 +1425,21 @@ game:
                     neg r9
                     mov byte [rcx + rax], r9b
                     mov byte [rsi + rax], 'O'
+                    mov byte [r10 + rax], 'O'
 
                     push rdi
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, hit_yamato
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -1214,16 +1454,21 @@ game:
                     neg r9
                     mov byte [rcx + rax], r9b
                     mov byte [rsi + rax], 'O'
+                    mov byte [r10 + rax], 'O'
 
                     push rdi
                     push rsi
                     push rdx
                     push rcx
+                    push r10
+                    push r11
 
                     mov rdi, hit_belfast
                     xor rax, rax
                     call printf
 
+                    pop r11
+                    pop r10
                     pop rcx
                     pop rdx
                     pop rsi
@@ -1240,6 +1485,8 @@ game:
             push rsi
             push rdx
             push rcx
+            push r10
+            push r11
 
             mov rdi, count
             mov rsi, 6
@@ -1253,6 +1500,8 @@ game:
 
             call getchar
 
+            pop r11
+            pop r10
             pop rcx
             pop rdx
             pop rsi
@@ -1270,6 +1519,8 @@ game:
         push rsi
         push rdx
         push rcx
+        push r10
+        push r11
 
         mov rdi, clear_screen
         xor rax, rax
@@ -1287,6 +1538,8 @@ game:
         xor rax, rax
         call printf
 
+        pop r11
+        pop r10
         pop rcx
         pop rdx
         pop rsi
@@ -1301,6 +1554,8 @@ game:
         push rsi
         push rdx
         push rcx
+        push r10
+        push r11
 
         mov rdi, clear_screen
         xor rax, rax
@@ -1318,6 +1573,8 @@ game:
         xor rax, rax
         call printf
 
+        pop r11
+        pop r10
         pop rcx
         pop rdx
         pop rsi

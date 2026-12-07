@@ -685,6 +685,7 @@ build:
 
         mov byte [r15 + rbx], dl
         mov byte [r14 + rbx], 0
+        mov byte [r10 + rbx], '-'
 
         inc rbx
         cmp rbx, 99
@@ -701,9 +702,16 @@ build:
     xor rax, rax
     call printf
 
+    mov rdi, divider
+    xor rax, rax
+    call printf
+
     mov rdi, r15
     call show
 
+    mov rdi, divider
+    xor rax, rax
+    call printf
 
     shinano:
 
@@ -792,8 +800,16 @@ build:
             xor rax, rax
             call printf
 
+            mov rdi, divider
+            xor rax, rax
+            call printf
+
             mov rdi, r15
             call show
+
+            mov rdi, divider
+            xor rax, rax
+            call printf
 
             xor r11, r11
 
@@ -899,8 +915,16 @@ build:
             xor rax, rax
             call printf
 
+            mov rdi, divider
+            xor rax, rax
+            call printf
+
             mov rdi, r15
             call show
+
+            mov rdi, divider
+            xor rax, rax
+            call printf
 
             add rsp, 8
             pop r11
@@ -1008,21 +1032,25 @@ build:
             xor rax, rax
             call printf
 
+            mov rdi, divider
+            xor rax, rax
+            call printf
+
             mov rdi, r15
             call show
 
+            mov rdi, divider
+            xor rax, rax
+            call printf
+
             add rsp, 8
             pop r11
-            dec r11 
+            dec r11
             jmp belfast
 
 
 
     finished_building:
-
-    mov rdi, divider
-    xor rax, rax
-    call printf
 
     pop r14
     pop r13
