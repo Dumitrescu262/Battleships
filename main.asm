@@ -14,19 +14,19 @@ section .rodata
     divider db '----------------------------------------------------------------------------------------------', 10, 0
     welcome db "Welcome to Battleships! Let's start by building the boards!", 10, 0
     head_message db "You have to place one Shinano ship, two Yamato ships and three Belfast ships!", 10
-                 db "The tile you choose will be the ship's head! The indexes are numbered 0 through 9!", 10, 0
+                 db "The tile you choose will be the ship's head! The indexes are numbered 0 through 7!", 10, 0
     player1_turn db "PLAYER 1", 10, 0
     player2_turn db "PLAYER 2", 10, 0
 
 section .bss
-    grid1 resb 100
-    grid2 resb 100
+    grid1 resb 64
+    grid2 resb 64
 
-    helper1 resb 100
-    helper2 resb 100
+    helper1 resb 64
+    helper2 resb 64
 
-    hit_board1 resb 100
-    hit_board2 resb 100
+    hit_board1 resb 64
+    hit_board2 resb 64
 
 
 section .text

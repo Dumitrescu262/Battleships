@@ -55,13 +55,13 @@ validate_input:
     cmp r8, 0
     jl not_valid_input
 
-    cmp r8, 9
+    cmp r8, 7
     jg not_valid_input
 
     cmp r9, 0
     jl not_valid_input
 
-    cmp r9, 9
+    cmp r9, 7
     jg not_valid_input
 
     cmp r10, 'U'
@@ -99,22 +99,22 @@ shinano_placement:
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
         mov byte [r14 + rax], r13b
-        sub rax, 10
+        sub rax, 8
         inc r13
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        sub rax, 10
+        sub rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        sub rax, 10
+        sub rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        sub rax, 10
+        sub rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
 
@@ -130,27 +130,27 @@ shinano_placement:
         xor rax, rax
         mov rax, r8
         add rax, 4
-        cmp rax, 9
+        cmp rax, 7
         jg shinano_invalid_placement
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
         mov byte [r14 + rax], r13b
         inc r13
-        add rax, 10
+        add rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        add rax, 10
+        add rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        add rax, 10
+        add rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        add rax, 10
+        add rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
         inc r13
@@ -171,7 +171,7 @@ shinano_placement:
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
@@ -199,12 +199,12 @@ shinano_placement:
         xor rax, rax
         mov rax, r9
         add rax, 4
-        cmp rax, 9
+        cmp rax, 7
         jg shinano_invalid_placement
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
@@ -249,43 +249,43 @@ yamato_placement:
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne yamato_invalid_placement
-        sub rax, 10
+        sub rax, 8
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne yamato_invalid_placement
-        sub rax, 10
+        sub rax, 8
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne yamato_invalid_placement
-        sub rax, 10
+        sub rax, 8
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne yamato_invalid_placement
 
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
         mov byte [r14 + rax], r13b
         inc r13
-        sub rax, 10
+        sub rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        sub rax, 10
+        sub rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        sub rax, 10
+        sub rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
         inc r13
@@ -300,48 +300,48 @@ yamato_placement:
         xor rax, rax
         mov rax, r8
         add rax, 3
-        cmp rax, 9
+        cmp rax, 7
         jg yamato_invalid_placement
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne yamato_invalid_placement
-        add rax, 10
+        add rax, 8
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne yamato_invalid_placement
-        add rax, 10
+        add rax, 8
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne yamato_invalid_placement
-        add rax, 10
+        add rax, 8
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne yamato_invalid_placement
 
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
         mov byte [r14 + rax], r13b
         inc r13
-        add rax, 10
+        add rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        add rax, 10
+        add rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        add rax, 10
+        add rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
         inc r13
@@ -362,7 +362,7 @@ yamato_placement:
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         xor rbx, rbx
@@ -386,7 +386,7 @@ yamato_placement:
         jne yamato_invalid_placement
 
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
@@ -411,12 +411,12 @@ yamato_placement:
         xor rax, rax
         mov rax, r9
         add rax, 3
-        cmp rax, 9
+        cmp rax, 7
         jg yamato_invalid_placement
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         xor rbx, rbx
@@ -440,7 +440,7 @@ yamato_placement:
         jne yamato_invalid_placement
 
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
@@ -482,35 +482,35 @@ belfast_placement:
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne belfast_invalid_placement
-        sub rax, 10
+        sub rax, 8
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne belfast_invalid_placement
-        sub rax, 10
+        sub rax, 8
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne belfast_invalid_placement
 
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
         mov byte [r14 + rax], r13b
         inc r13
-        sub rax, 10
+        sub rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        sub rax, 10
+        sub rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
         inc r13
@@ -525,40 +525,40 @@ belfast_placement:
         xor rax, rax
         mov rax, r8
         add rax, 2
-        cmp rax, 9
+        cmp rax, 7
         jg belfast_invalid_placement
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne belfast_invalid_placement
-        add rax, 10
+        add rax, 8
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne belfast_invalid_placement
-        add rax, 10
+        add rax, 8
         xor rbx, rbx
         movzx rbx, byte [r15 + rax]
         cmp rbx, '-'
         jne belfast_invalid_placement
 
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
         mov byte [r14 + rax], r13b
         inc r13
-        add rax, 10
+        add rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
-        add rax, 10
+        add rax, 8
         mov byte [r15 + rax], 'x'
         mov byte [r14 + rax], r13b
         inc r13
@@ -579,7 +579,7 @@ belfast_placement:
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         xor rbx, rbx
@@ -598,7 +598,7 @@ belfast_placement:
         jne belfast_invalid_placement
 
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
@@ -620,12 +620,12 @@ belfast_placement:
         xor rax, rax
         mov rax, r9
         add rax, 2
-        cmp rax, 9
+        cmp rax, 7
         jg belfast_invalid_placement
 
         xor rax, rax
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         xor rbx, rbx
@@ -644,7 +644,7 @@ belfast_placement:
         jne belfast_invalid_placement
 
         mov rax, r8
-        imul rax, 10
+        imul rax, 8
         add rax, r9
 
         mov byte [r15 + rax], 'X'
@@ -688,7 +688,7 @@ build:
         mov byte [r10 + rbx], '-'
 
         inc rbx
-        cmp rbx, 99
+        cmp rbx, 63
         jle empty
 
     push r13

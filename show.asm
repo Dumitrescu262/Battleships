@@ -46,7 +46,7 @@ show:
         call printf
 
         inc r15
-        cmp r15, 9
+        cmp r15, 7
         jle indexes_loop
 
     mov rdi, new_line
@@ -55,7 +55,7 @@ show:
 
     xor r15, r15
 
-    mov r12, 10
+    mov r12, 8
 
 
     mov rdi, format_start_idx
@@ -98,7 +98,7 @@ show:
 
 
         inc rbx
-        cmp rbx, 99
+        cmp rbx, 63
         jle elements
 
     mov rdi, new_line

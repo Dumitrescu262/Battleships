@@ -56,13 +56,13 @@ validate_input_shot:
     cmp r8, 0
     jl not_valid_input_shot
 
-    cmp r8, 9
+    cmp r8, 7
     jg not_valid_input_shot
 
     cmp r9, 0
     jl not_valid_input_shot
 
-    cmp r9, 9
+    cmp r9, 7
     jg not_valid_input_shot
 
     jmp valid_input_shot
@@ -301,7 +301,7 @@ game:
 
             xor rax, rax
             mov rax, r8
-            imul rax, 10
+            imul rax, 8
             add rax, r9
 
 
@@ -410,7 +410,7 @@ game:
 
                     try1_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player1
 
                         xor r9, r9
@@ -463,7 +463,7 @@ game:
 
                     try2_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player1
 
                         xor r9, r9
@@ -516,7 +516,7 @@ game:
 
                     try3_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player1
 
                         xor r9, r9
@@ -569,7 +569,7 @@ game:
 
                     try4_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player1
 
                         xor r9, r9
@@ -621,7 +621,7 @@ game:
 
                     try5_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player1
 
                         xor r9, r9
@@ -670,7 +670,7 @@ game:
 
                     try6_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player1
 
                         xor r9, r9
@@ -1038,7 +1038,7 @@ game:
 
             xor rax, rax
             mov rax, r8
-            imul rax, 10
+            imul rax, 8
             add rax, r9
 
 
@@ -1147,7 +1147,7 @@ game:
 
                     try12_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player2
 
                         xor r9, r9
@@ -1200,7 +1200,7 @@ game:
 
                     try22_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player2
 
                         xor r9, r9
@@ -1253,7 +1253,7 @@ game:
 
                     try32_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player2
 
                         xor r9, r9
@@ -1306,7 +1306,7 @@ game:
 
                     try42_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player2
 
                         xor r9, r9
@@ -1358,7 +1358,7 @@ game:
 
                     try52_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player2
 
                         xor r9, r9
@@ -1407,7 +1407,7 @@ game:
 
                     try62_loop:
 
-                        cmp r8, 100
+                        cmp r8, 64
                         jge end_shoot_function_player2
 
                         xor r9, r9

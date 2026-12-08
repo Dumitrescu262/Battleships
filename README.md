@@ -16,7 +16,7 @@ Two admirals, one terminal, six ships each. Hide your fleet, take turns firing a
 ## ✨ Features
 
 - 🎮 **Local two-player mode** on a single terminal (hot-seat)
-- 🗺️ **10×10 grid** for each player, printed with **numbered rows and columns**
+- 🗺️ **8×8 grid** for each player, printed with **numbered rows and columns**
 - 🔭 **Shot-tracking board** — below your own fleet you see the enemy's waters, slowly revealed by your shots: misses, hits and destroyed ships
 - 🌫️ **Fog of war** — you never see where the opponent has fired; the only change on your own board is when one of your ships sinks and disappears
 - 🚢 **Three ship classes** with different lengths
@@ -67,20 +67,20 @@ make clean
 
 ### The Board
 
-Each player has a **10×10** grid. Rows and columns are numbered **0 to 9**, and a position is given as **two numbers separated by a space**: first the **row**, then the **column**.
+Each player has a **8×8** grid. Rows and columns are numbered **0 to 7**, and a position is given as **two numbers separated by a space**: first the **row**, then the **column**.
 
 Every board is printed with the column numbers on top and the row numbers on the left:
 
 ```
-  0 1 2 3 4 5 6 7 8 9
-0 - - - - - - - - - -
-1 - - X x x - - - - -
-2 - - - - - - - - - -
-3 - - - - - - - X - -
-4 - - - - - - - x - -
-5 - - - - - - - x - -
-6 - - - - - - - - - -
-...
+  0 1 2 3 4 5 6 7
+0 - - - - - - - -
+1 - - X x x - - -
+2 - - - - - - - -
+3 - - - - - X - -
+4 - - - - - x - -
+5 - - - - - x - -
+6 - - - - - - - -
+7 - - - - - - - -
 ```
 
 The symbols mean different things on the two boards you see during the battle.
@@ -169,12 +169,12 @@ Battleships/
 ├── main.asm    # Entry point: welcome screen, both players' placement phases, starts the game
 ├── build.asm   # Ship placement: input, validation, bounds and collision checks
 ├── game.asm    # Battle loop: turns, shooting, hit/sink logic, victory
-├── show.asm    # Prints a 10×10 grid to the terminal
+├── show.asm    # Prints a 8×8 grid to the terminal
 ├── Makefile    # Build rules (nasm + gcc)
 └── LICENSE     # MIT License
 ```
 
-**How it works internally:** each player has three 100-byte arrays:
+**How it works internally:** each player has three 64-byte arrays:
 
 - a **visible grid** holding the player's own fleet (`-`, `X`, `x`). It is not changed by shots; only when a ship sinks are all of its tiles set back to `-`;
 - a **helper grid** that records which ship owns every tile and which tile is its head. This lets the game sink a whole ship when its head is hit, and detect tiles that were already shot;
